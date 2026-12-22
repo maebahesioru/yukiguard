@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YukiGuard — Snow &amp; Ice Hazard Index for Pedestrians</title>
+<meta name="description" content="YukiGuard turns live weather forecasts into an hour-by-hour slip, ice and cold risk index for people walking in snowy cities — including next-morning black-ice warnings.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <h1><span class="logo" aria-hidden="true">❄</span> YukiGuard</h1>
+    <p class="tagline">Snow &amp; ice hazard index for pedestrians — know before you walk.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls" aria-label="Location">
+    <div class="presets" id="presets"></div>
+    <form id="search-form">
+      <input id="search-input" type="text" placeholder="Search any city in the world…" autocomplete="off" aria-label="City name">
+      <button type="submit">Search</button>
+    </form>
+    <ul id="search-results" class="search-results"></ul>
+  </section>
+
+  <p id="status" class="status" role="status">Loading Sapporo…</p>
+
+  <section id="dashboard" hidden>
+    <div class="cards">
+      <article class="card now">
+        <h2 id="place-name">—</h2>
+        <div class="now-temp"><span id="now-temp">—</span></div>
+        <p class="now-meta" id="now-meta">—</p>
+      </article>
+
+      <article class="card verdict" id="verdict-card">
+        <h2>Next 24 hours</h2>
+        <div class="verdict-risk"><span id="verdict-score">—</span><span class="of">/100</span></div>
+        <p class="verdict-level" id="verdict-level">—</p>
+        <p class="verdict-detail" id="verdict-detail">—</p>
+      </article>
+    </div>
+
+    <div id="morning-alert" class="alert" hidden>
+      <strong>⚠ Next-morning ice warning:</strong> <span id="morning-alert-text"></span>
+    </div>
+
+    <section class="panel">
+      <h2>Hourly risk — next 24 hours</h2>
+      <div id="chart" class="chart" role="img" aria-label="Chart of hourly overall risk and temperature"></div>
+      <div class="legend">
+        <span><i class="swatch risk"></i> Overall risk</span>
+        <span><i class="swatch temp"></i> Temperature (°C)</span>
+        <span class="legend-note">Bars are coloured by risk band: low / moderate / high / severe.</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>What to do</h2>
+      <ul id="advice" class="advice"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>Hour by hour</h2>
+      <div class="table-scroll">
+        <table id="hourly-table">
+          <thead>
+            <tr><th>Time</th><th>Temp</th><th>Feels like</th><th>Slip risk</th><th>Cold risk</th><th>Overall</th><th>Main factors</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+
+  <section class="panel about">
+    <h2>How the index works</h2>
+    <p>
+      Most winter falls do not happen during snowfall itself. They happen when a
+      <strong>wet surface freezes</strong>: a mild afternoon melts snow into water, the evening
+      turns cold, and by the morning commute the sidewalk is covered in black ice that
+      looks like nothing more than a damp patch of pavement.
+    </p>
+    <p>
+      YukiGuard simulates the surface hour by hour — rain and snowmelt raise the surface
+      wetness, drainage lowers it, and below freezing the water locks in as ice instead of
+      draining away. It combines that frozen-wetness state with rain-on-cold-ground, fresh
+      snowfall, compacted snow and wind chill (Environment Canada formula) into a single
+      0–100 risk score, and it looks ahead to warn you about <em>tomorrow morning's</em> ice
+      before you go to sleep. Weather data: Open-Meteo (free, no account). The risk engine
+      is open source and unit-tested.
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>YukiGuard — built for GenHacks 2026 · Weather data © Open-Meteo.com · Risk model: see the project README.</p>
+  </div>
+</footer>
+
+<script src="src/risk.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
